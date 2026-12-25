@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121016">
+<title>YinxzHD</title>
+<style>
+/* Semua ukuran mengikuti referensi 941 x 1671 (9:16). 1 --u = 1 piksel referensi. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;background:#0b0a0f;overflow:hidden}
+body{display:grid;place-items:center;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{--w:min(100vw,56.313vh);--u:calc(var(--w)/941);position:relative;width:var(--w);height:calc(var(--u)*1671);overflow:hidden;background:#17141d}
+@supports (height:100dvh){.app{--w:min(100vw,56.313dvh)}}
+.app>*{position:absolute}
+.bg,.shade{inset:0}
+.bg{background:radial-gradient(circle at 50% 30%,#3a2d55,#141119 70%) center/cover;filter:blur(calc(var(--u)*14));transform:scale(1.1)}
+.shade{background:rgba(10,8,14,.78)}
+.arc{width:calc(var(--u)*1300);height:calc(var(--u)*1300);border-radius:50%;border:calc(var(--u)*7) solid transparent;pointer-events:none;filter:drop-shadow(0 0 calc(var(--u)*10) #7c3aed)}
+.a1{left:calc(var(--u)*-40);top:calc(var(--u)*75);border-left-color:#5b2ea6}
+.a2{left:calc(var(--u)*-300);top:calc(var(--u)*540);border-right-color:#5b2ea6}
+.star{font-style:normal;color:#9d6bf5;text-shadow:0 0 calc(var(--u)*12) #9d6bf5;font-size:calc(var(--u)*40);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.s1{left:calc(var(--u)*888);top:calc(var(--u)*235)}.s2{left:calc(var(--u)*871);top:calc(var(--u)*308);font-size:calc(var(--u)*24)}
+.s3{left:calc(var(--u)*882);top:calc(var(--u)*1445);font-size:calc(var(--u)*48)}.s4{left:calc(var(--u)*29);top:calc(var(--u)*1598);font-size:calc(var(--u)*28)}
+.logo{left:calc(var(--u)*42);top:calc(var(--u)*28);font-size:calc(var(--u)*46);font-style:italic;font-weight:800;line-height:1.25;white-space:nowrap}
+.logo span{color:#a97bff;font-size:.8em;vertical-align:top}
+svg{width:1em;height:1em;flex:none}
+.free{left:calc(var(--u)*696);top:calc(var(--u)*31);width:calc(var(--u)*133);height:calc(var(--u)*52);border-radius:99px;background:linear-gradient(90deg,#4c2a8f,#3b2b66);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*9);font-weight:700;font-size:calc(var(--u)*26)}
+.free svg{font-size:calc(var(--u)*32)}
+.gear{left:calc(var(--u)*853);top:calc(var(--u)*29);font-size:calc(var(--u)*56);line-height:0}
+.seg{display:flex;border-radius:99px;background:rgba(58,54,68,.6);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.seg button{flex:1;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*18);font-weight:600;color:#d9d6e0;border:calc(var(--u)*4) solid transparent;transition:.25s}
+.seg button.on{color:#fff;border-color:#9d6bf5;background:#17131f;box-shadow:0 0 calc(var(--u)*20) rgba(157,107,245,.7)}
+.top{left:calc(var(--u)*187);top:calc(var(--u)*103);width:calc(var(--u)*568);height:calc(var(--u)*69);font-size:calc(var(--u)*30)}
+.top button{flex:0 0 calc(var(--u)*259);margin:-1px}
+.top button:last-child{flex:1}
+.mode{left:calc(var(--u)*174);top:calc(var(--u)*1105);width:calc(var(--u)*595);height:calc(var(--u)*87);font-size:calc(var(--u)*29)}
+.mode button{margin:-1px}
+button:active{transform:scale(.95)}
+.panel{left:calc(var(--u)*106);top:calc(var(--u)*187);width:calc(var(--u)*729);height:calc(var(--u)*888);border-radius:calc(var(--u)*34);overflow:hidden;background:#211d2b;border:calc(var(--u)*3) solid #a97bff;box-shadow:0 0 calc(var(--u)*24) rgba(157,107,245,.65);--pos:50%}
+.panel>*{position:absolute}
+.layer{inset:0;background:#0f0d14}
+.layer img,.layer video{width:100%;height:100%;object-fit:cover;display:block}
+#before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.divider{top:0;bottom:0;left:var(--pos);width:calc(var(--u)*8);margin-left:calc(var(--u)*-4);background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
+.divider span{position:absolute;top:calc(var(--u)*420);left:50%;translate:-50%;width:calc(var(--u)*76);height:calc(var(--u)*76);border-radius:50%;background:#fff;color:#5b2ea6;display:grid;place-items:center;font-size:calc(var(--u)*24);letter-spacing:calc(var(--u)*3);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#compare{inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tag{top:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*21);border-radius:calc(var(--u)*16);background:rgba(100,98,108,.8);font-style:normal;font-weight:600;font-size:calc(var(--u)*29);pointer-events:none}
+.tag.l{left:calc(var(--u)*10)}.tag.r{right:calc(var(--u)*10)}
+.empty{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*20);font-size:calc(var(--u)*30);z-index:3;background:#211d2b}
+.empty b{font-size:calc(var(--u)*90);color:#a97bff;font-weight:300}.empty small{opacity:.6}
+.remove,.play{bottom:calc(var(--u)*16);width:calc(var(--u)*72);height:calc(var(--u)*72);border-radius:50%;background:rgba(20,17,28,.75);font-size:calc(var(--u)*30)}
+.remove{right:calc(var(--u)*16)}.play{left:calc(var(--u)*16)}
+.info{left:50%;translate:-50%;bottom:calc(var(--u)*100);width:max-content;max-width:92%;text-align:center;background:rgba(20,17,28,.8);border-radius:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*18);font-size:calc(var(--u)*23);pointer-events:none}
+.loading{inset:0;z-index:4;background:rgba(15,12,22,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28);font-size:calc(var(--u)*30)}
+.spin{width:calc(var(--u)*100);height:calc(var(--u)*100);border-radius:50%;border:calc(var(--u)*9) solid #4c2a8f;border-top-color:#ff9df5;animation:spin .9s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.bar{width:70%;height:calc(var(--u)*16);border-radius:99px;background:#332c44;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b8cff,#ff9df5);transition:width .3s}
+.loading button{text-decoration:underline;opacity:.8}
+.queue{left:calc(var(--u)*12);top:calc(var(--u)*190);width:calc(var(--u)*82);max-height:calc(var(--u)*880);overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.queue button{flex:none;height:calc(var(--u)*82);border-radius:calc(var(--u)*16);border:2px solid #444;background:#24202e center/cover;font-size:calc(var(--u)*24)}
+.queue button.on{border-color:#a97bff;box-shadow:0 0 8px #9d6bf5}
+.quality{left:calc(var(--u)*55);top:calc(var(--u)*1221);width:calc(var(--u)*837);display:flex;justify-content:space-between}
+.quality button{width:calc(var(--u)*164);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*20);font-size:calc(var(--u)*27);font-weight:500;transition:transform .2s}
+.quality i{width:calc(var(--u)*164);height:calc(var(--u)*143);border-radius:calc(var(--u)*24);background:#2b2734;border:calc(var(--u)*4) solid #16131c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:grid;place-items:center;position:relative;font-style:normal;transition:.25s}
+.quality i::before{content:"";position:absolute;width:calc(var(--u)*72);height:calc(var(--u)*59);border:calc(var(--u)*4) solid #fff;border-radius:calc(var(--u)*12)}
+.quality i{font-weight:800;font-size:calc(var(--u)*29)}
+.quality i.ring::before{width:calc(var(--u)*65);height:calc(var(--u)*61)}
+.quality i.ring::after{content:"";width:calc(var(--u)*32);height:calc(var(--u)*32);border:calc(var(--u)*4) solid #fff;border-radius:50%}
+.quality button:hover{transform:translateY(calc(var(--u)*-6))}
+.quality button.on i{border-color:#9d6bf5;box-shadow:0 0 calc(var(--u)*22) rgba(157,107,245,.8);animation:pop .35s}
+@keyframes pop{50%{scale:1.1}}
+.go{left:calc(var(--u)*80);top:calc(var(--u)*1488);width:calc(var(--u)*782);height:calc(var(--u)*141);border-radius:99px;background:linear-gradient(90deg,#7b8cff,#9364ff 45%,#ff9df5);border:1px solid rgba(255,255,255,.3);box-shadow:0 calc(var(--u)*10) calc(var(--u)*24) rgba(0,0,0,.55),0 0 calc(var(--u)*34) rgba(157,107,245,.6);font-size:calc(var(--u)*47);font-weight:800;font-style:italic;transition:.15s}
+.go:disabled{filter:grayscale(.6);cursor:wait}
+.sheet{inset:0;z-index:10;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.sheet>div{width:100%;max-height:75%;overflow-y:auto;background:rgba(32,28,42,.93);backdrop-filter:blur(16px);border-radius:22px 22px 0 0;border-top:2px solid #9d6bf5;padding:16px 18px 24px;font-size:14px;line-height:1.5;animation:up .25s}
+@keyframes up{from{translate:0 40px;opacity:0}}
+.sheet header{display:flex;justify-content:space-between;margin-bottom:10px;font-size:16px}
+.sheet label{display:grid;grid-template-columns:88px 1fr 30px;align-items:center;gap:10px;margin:8px 0}
+.sheet input[type=range]{width:100%;accent-color:#9d6bf5}
+.sheet .btn{display:block;width:100%;margin-top:10px;padding:11px;border-radius:99px;background:linear-gradient(90deg,#7b8cff,#b06bf5);font-weight:700;text-align:center;text-decoration:none;color:#fff}
+.sheet .btn.alt{background:#3a3448}
+.toast{left:5%;right:5%;top:calc(var(--u)*190);z-index:20;background:#2b2440;border:1px solid #9d6bf5;border-radius:14px;padding:12px 14px;font-size:13px;text-align:center;animation:up .25s}
+/* ---------- sentuhan halus & kilap ---------- */
+.app button,.sheet .btn{touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s,background-color .25s,color .25s,filter .25s}
+.app .quality button{overflow:visible}
+.app .seg button,.app .sheet .btn,.app .sheet header button,.app .loading button{position:relative}
+.app button:active,.app .sheet .btn:active{transform:scale(.94);filter:brightness(1.18)}
+.app .quality button:active{filter:none}
+.app button:focus-visible,.sheet .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.quality button:hover{transform:none}
+@media (hover:hover){.app .quality button:hover{transform:translateY(calc(var(--u)*-6))}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;transform:scale(0);animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+/* kilap menyapu */
+.go::after,.free::after,.seg button.on::after,.sheet .btn:not(.alt)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none;animation:shine 3.6s ease-in-out infinite}
+.free::after{animation-delay:1.2s}.seg button.on::after{animation-delay:2s;opacity:.45}
+@keyframes shine{0%{transform:translateX(-130%) skewX(-18deg)}35%,100%{transform:translateX(340%) skewX(-18deg)}}
+.go:disabled::after{display:none}
+.go{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 calc(var(--u)*10) calc(var(--u)*24) rgba(0,0,0,.55),0 0 calc(var(--u)*60) rgba(190,130,255,.85)}}
+.quality button.on i{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%) 150% 0/300% 100% no-repeat #322c42;animation:pop .35s,gleam 3s ease-in-out .35s infinite}
+@keyframes gleam{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+.bar i{background-size:200% 100%;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.bar i{background-image:linear-gradient(90deg,#7b8cff,#ff9df5,#7b8cff)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.spin{animation:spin .9s linear infinite!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="bg" id="bg"></div><div class="shade"></div>
+  <i class="arc a1"></i><i class="arc a2"></i>
+  <i class="star s1">✦</i><i class="star s2">✦</i><i class="star s3">✦</i><i class="star s4">✦</i>
+
+  <h1 class="logo">yinxzHD <span>✦</span></h1>
+  <button class="free" id="freeBtn">
+    <svg viewBox="0 0 24 20"><path d="M2 5l5 4 5-8 5 8 5-4-2 12H4z" fill="currentColor"/><path d="M4 19h16" stroke="currentColor" stroke-width="2"/></svg>FREE</button>
+  <button class="gear" id="gearBtn" aria-label="Pengaturan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+
+  <div class="seg top"><button class="on" id="uploadBtn">upload</button><button id="saveBtn">simpan</button></div>
+  <input type="file" id="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,image/jpeg,image/png,image/webp,video/mp4,video/quicktime">
+
+  <section class="panel" id="panel">
+    <button class="empty" id="empty"><b>＋</b>Ketuk untuk pilih foto atau video<small>JPG · PNG · WEBP · MP4 · MOV</small></button>
+    <div class="layer" id="after"></div>
+    <div class="layer" id="before"></div>
+    <div class="divider"><span>◀▶</span></div>
+    <input type="range" id="compare" min="0" max="100" value="50" aria-label="Geser perbandingan">
+    <em class="tag l">sebelum</em><em class="tag r">sesudah</em>
+    <button class="remove" id="removeBtn" aria-label="Hapus file" hidden>✕</button>
+    <button class="play" id="playBtn" hidden>▶</button>
+    <p class="info" id="info" hidden></p>
+    <div class="loading" id="loading" hidden>
+      <i class="spin"></i><b id="loadText">Mengunggah…</b>
+      <div class="bar"><i id="bar"></i></div>
+      <button id="cancelBtn">Batalkan</button>
+    </div>
+  </section>
+  <div class="queue" id="queue" hidden></div>
+
+  <div class="seg mode">
+    <button class="on" data-mode="auto">✦&ensp;Otomatis</button>
+    <button data-mode="manual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h10m6 0h2M3 12h2m6 0h10M3 18h10m6 0h2"/><circle cx="16" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="18" r="2.5"/></svg>Manual</button>
+  </div>
+
+  <div class="quality">
+    <button class="on" data-q="hd"><i>HD</i><span>HD</span></button>
+    <button data-q="ultra"><i>HD+</i><span>Ultra HD</span></button>
+    <button data-q="portrait"><i class="ring"></i><span>Potret</span></button>
+    <button data-q="uhd"><i>AI</i><span>UHD AI</span></button>
+  </div>
+
+  <button class="go" id="goBtn">tingkatkan <span>✦</span></button>
+
+  <div class="sheet" id="sheet" hidden><div>
+    <header><b id="sheetTitle"></b><button id="closeBtn" aria-label="Tutup">✕</button></header>
+    <div id="sheetBody"></div>
+  </div></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-slim@1.0.0/dist/umd/2x.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-slim@1.0.0/dist/umd/4x.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js"></script>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const panel = $("#panel"), fileInput = $("#file");
+const DEFAULTS = { sharpness: 30, clarity: 20, denoise: 20, brightness: 50, contrast: 50, saturation: 50, detail: 25, ai_strength: 80 };
+const LABELS = { sharpness: "Sharpness", clarity: "Clarity", denoise: "Denoise", brightness: "Brightness", contrast: "Contrast", saturation: "Saturation", detail: "Detail", ai_strength: "AI Strength" };
+const QUALITY = { hd: [2, 1920], ultra: [4, 3840], portrait: [2, 2560], uhd: [4, 4096] };
+const AI_MAX_INPUT = 1280, MAX_PIXELS = 16e6, MAX_VIDEO_SEC = 180;
+const state = { items: [], current: -1, mode: "auto", quality: "hd", manual: { ...DEFAULTS }, busy: false, abort: null };
+const item = () => state.items[state.current];
+const hasAI = () => !!(window.Upscaler && window.tf && window.ESRGANSlim2x && window.ESRGANSlim4x);
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 6000);
+}
+function openSheet(title, html) { $("#sheetTitle").textContent = title; $("#sheetBody").innerHTML = html; $("#sheet").hidden = false; }
+const closeSheet = () => ($("#sheet").hidden = true);
+$("#closeBtn").onclick = closeSheet;
+$("#sheet").onclick = (e) => { if (e.target.id === "sheet") closeSheet(); };
+
+/* ---------- file ---------- */
+const pick = () => (state.busy ? toast("Tunggu proses selesai.") : fileInput.click());
+$("#uploadBtn").onclick = $("#empty").onclick = pick;
+const free = (i) => { URL.revokeObjectURL(i.url); if (i.job) URL.revokeObjectURL(i.job.url); };
+fileInput.onchange = () => {
+  const files = [...fileInput.files].filter((f) => /\.(jpe?g|png|webp|mp4|mov)$/i.test(f.name) || /^(image\/(jpeg|png|webp)|video\/(mp4|quicktime))$/.test(f.type));
+  fileInput.value = "";
+  if (!files.length) return toast("Format harus JPG, PNG, WEBP, MP4, atau MOV.");
+  state.items.forEach(free);
+  state.items = files.map((file) => ({ file, url: URL.createObjectURL(file), video: file.type.startsWith("video") || /\.(mp4|mov)$/i.test(file.name), job: null }));
+  state.current = 0;
+  render();
+};
+$("#removeBtn").onclick = () => {
+  if (state.busy) return toast("Batalkan proses dulu.");
+  free(item());
+  state.items.splice(state.current, 1);
+  state.current = Math.min(state.current, state.items.length - 1);
+  render();
+};
+function media(src, video) {
+  const el = document.createElement(video ? "video" : "img");
+  if (video) {
+    Object.assign(el, { muted: true, loop: true, playsInline: true, preload: "auto" });
+    el.onerror = () => toast("Browser HP tidak bisa membaca video ini.");
+  } else el.alt = "";
+  el.src = src;
+  return el;
+}
+function render() {
+  const it = item();
+  $("#empty").hidden = !!it;
+  $("#removeBtn").hidden = !it;
+  $("#playBtn").hidden = !it?.video;
+  $("#playBtn").textContent = "▶";
+  $("#before").replaceChildren();
+  $("#after").replaceChildren();
+  $("#bg").style.backgroundImage = "";
+  const info = $("#info");
+  info.hidden = !it;
+  if (it) {
+    const before = media(it.url, it.video);
+    $("#before").append(before);
+    $("#after").append(media(it.job ? it.job.url : it.url, it.video));
+    if (!it.video) $("#bg").style.backgroundImage = `url("${it.url}")`;
+    else before.onloadeddata = () => {
+      const c = canvas(180, 320);
+      c.getContext("2d").drawImage(before, 0, 0, 180, 320);
+      $("#bg").style.backgroundImage = `url("${c.toDataURL()}")`;
+    };
+    if (it.job) info.textContent = `${it.job.before.join("×")} → ${it.job.after.join("×")} · ${it.job.engine}`;
+    else {
+      info.textContent = "Belum diproses";
+      before[it.video ? "onloadedmetadata" : "onload"] = () =>
+        (info.textContent = `${before.videoWidth || before.naturalWidth}×${before.videoHeight || before.naturalHeight} · belum diproses`);
+    }
+  }
+  const q = $("#queue");
+  q.hidden = state.items.length < 2;
+  q.replaceChildren(...state.items.map((x, i) => {
+    const b = document.createElement("button");
+    b.className = i === state.current ? "on" : "";
+    if (x.video) b.textContent = "▶"; else b.style.backgroundImage = `url("${x.url}")`;
+    if (x.job) b.textContent = "✓";
+    b.onclick = () => { if (!state.busy) { state.current = i; render(); } };
+    return b;
+  }));
+}
+$("#compare").oninput = (e) => panel.style.setProperty("--pos", e.target.value + "%");
+$("#playBtn").onclick = () => {
+  const vids = [...panel.querySelectorAll("video")];
+  const play = vids[0].paused;
+  if (play) vids.forEach((v) => (v.currentTime = vids[0].currentTime));
+  vids.forEach((v) => (play ? v.play().catch(() => {}) : v.pause()));
+  $("#playBtn").textContent = play ? "❚❚" : "▶";
+};
+
+/* ---------- mode & kualitas ---------- */
+document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => {
+  state.mode = b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
+  if (state.mode === "manual") manualSheet();
+}));
+function manualSheet() {
+  openSheet("Pengaturan Manual", Object.keys(DEFAULTS).map((k) =>
+    `<label>${LABELS[k]}<input type="range" min="0" max="100" data-k="${k}" value="${state.manual[k]}"><output>${state.manual[k]}</output></label>`).join("") +
+    `<p>Brightness, Contrast, Saturation: 50 = tanpa perubahan. AI Strength hanya untuk foto.</p><button class="btn alt" id="reset">Reset</button><button class="btn" id="done">Pakai</button>`);
+  document.querySelectorAll("[data-k]").forEach((r) => (r.oninput = () => { state.manual[r.dataset.k] = +r.value; r.nextElementSibling.textContent = r.value; }));
+  $("#reset").onclick = () => { state.manual = { ...DEFAULTS }; manualSheet(); };
+  $("#done").onclick = closeSheet;
+}
+const HINT = { hd: "HD: hingga 2×, maks. 1920px.", ultra: "Ultra HD: hingga 4×, maks. 3840px (4K).", portrait: "Potret: hingga 2×, kulit diperhalus.", uhd: "UHD AI: hingga 4× dengan AI, hanya untuk foto." };
+document.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => {
+  state.quality = b.dataset.q;
+  document.querySelectorAll("[data-q]").forEach((x) => x.classList.toggle("on", x === b));
+  toast(HINT[state.quality]);
+}));
+
+/* ---------- alat gambar ---------- */
+function canvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+function draw(src, w, h) {
+  const c = canvas(w, h), x = c.getContext("2d");
+  x.imageSmoothingQuality = "high";
+  x.drawImage(src, 0, 0, w, h);
+  return c;
+}
+function target(w, h, q) {
+  const [f, cap] = QUALITY[q], long = Math.max(w, h);
+  let k = Math.max(long, Math.min(long * f, cap)) / long;
+  k = Math.min(k, Math.max(1, Math.sqrt(MAX_PIXELS / (w * h))));
+  return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2];
+}
+function loadImage(src) {
+  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("File foto rusak atau tidak didukung.")); i.src = src; });
+}
+function autoSettings(src, w, h) {
+  const k = Math.min(1, 640 / Math.max(w, h)), sw = Math.round(w * k), sh = Math.round(h * k);
+  const d = draw(src, sw, sh).getContext("2d").getImageData(0, 0, sw, sh).data;
+  const g = new Float32Array(sw * sh);
+  for (let i = 0; i < g.length; i++) g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  let n = 0, mean = 0, sq = 0, ls = 0, noise = 0, flat = 0;
+  for (let y = 1; y < sh - 1; y++) for (let x = 1; x < sw - 1; x++) {
+    const i = y * sw + x, lap = g[i - 1] + g[i + 1] + g[i - sw] + g[i + sw] - 4 * g[i];
+    n++; mean += g[i]; sq += g[i] * g[i]; ls += lap * lap;
+    if (Math.abs(g[i + 1] - g[i - 1]) + Math.abs(g[i + sw] - g[i - sw]) < 16) { noise += Math.abs(lap) / 4; flat++; }
+  }
+  mean /= n || 1;
+  const contrast = Math.sqrt(Math.max(0, sq / (n || 1) - mean * mean));
+  const blurry = Math.min(1, Math.max(0, (250 - ls / (n || 1)) / 250));
+  const clamp = (v, a, b) => Math.round(Math.min(b, Math.max(a, v)));
+  return { sharpness: clamp(20 + 40 * blurry, 0, 100), clarity: clamp(15 + 20 * blurry, 0, 100), denoise: clamp((noise / (flat || 1)) * 14, 5, 70),
+    brightness: clamp(50 + (120 - mean) * 0.15, 42, 65), contrast: clamp(50 + (55 - contrast) * 0.3, 48, 66), saturation: 54, detail: clamp(20 + 25 * blurry, 0, 100), ai_strength: 85 };
+}
+
+/* Filter piksel dijalankan di Web Worker agar layar tidak macet */
+function filterWorker() {
+  function blur(src, w, h, r) {
+    const tmp = new Float32Array(src.length), out = new Float32Array(src.length);
+    const pass = (a, b, len, lines, step, stride) => {
+      for (let l = 0; l < lines; l++) {
+        const o = l * stride, at = (i) => a[o + Math.min(len - 1, Math.max(0, i)) * step];
+        let sum = 0;
+        for (let i = -r; i <= r; i++) sum += at(i);
+        for (let i = 0; i < len; i++) { b[o + i * step] = sum / (2 * r + 1); sum += at(i + r + 1) - at(i - r); }
+      }
+    };
+    pass(src, tmp, w, h, 1, w);
+    pass(tmp, out, h, w, w, 1);
+    return out;
+  }
+  onmessage = ({ data: { d, w, h, s, portrait } }) => {
+    const n = w * h, y = new Float32Array(n);
+    for (let i = 0; i < n; i++) y[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+    const clean = Float32Array.from(y);
+    if (s.denoise) {
+      const m = blur(y, w, h, 1), limit = 4 + s.denoise * 0.25;
+      for (let i = 0; i < n; i++) { const t = Math.max(0, 1 - Math.abs(y[i] - m[i]) / limit); clean[i] += (m[i] - y[i]) * t; }
+    }
+    postMessage({ p: 0.3 });
+    const out = Float32Array.from(clean);
+    for (const [r, amount] of [[1, s.sharpness / 100 * 1.1], [3, s.detail / 100 * 0.5], [16, s.clarity / 100 * 0.35]]) {
+      if (!amount) continue;
+      const m = blur(clean, w, h, r);
+      for (let i = 0; i < n; i++) out[i] += (clean[i] - m[i]) * amount;
+    }
+    postMessage({ p: 0.7 });
+    const con = 1 + (s.contrast - 50) / 160, bri = (s.brightness - 50) * 0.9, sat = 1 + (s.saturation - 50) / 80;
+    for (let i = 0; i < n; i++) {
+      const j = i * 4, r = d[j], g = d[j + 1], b = d[j + 2], old = y[i];
+      let lum = (out[i] - 128) * con + 128 + bri;
+      let cr = (r - old) * sat, cg = (g - old) * sat, cb = (b - old) * sat;
+      // Potret: kurangi penajaman pada warna kulit
+      if (portrait && r > 95 && g > 40 && b > 20 && r > g && g > b && r - b > 15) lum = lum * 0.35 + ((clean[i] - 128) * con + 128 + bri) * 0.65;
+      d[j] = lum + cr; d[j + 1] = lum + cg; d[j + 2] = lum + cb;
+    }
+    postMessage({ d }, [d.buffer]);
+  };
+}
+function applyFilters(c, s, portrait, progress, signal) {
+  const ctx = c.getContext("2d"), img = ctx.getImageData(0, 0, c.width, c.height);
+  const url = URL.createObjectURL(new Blob([`(${filterWorker})()`], { type: "text/javascript" }));
+  const worker = new Worker(url);
+  return new Promise((ok, fail) => {
+    const end = () => { worker.terminate(); URL.revokeObjectURL(url); };
+    signal.addEventListener("abort", () => { end(); fail(new Error("Dibatalkan.")); });
+    worker.onerror = () => { end(); fail(new Error("Filter gagal. Coba foto lebih kecil.")); };
+    worker.onmessage = ({ data }) => {
+      if (data.p) return progress(data.p);
+      ctx.putImageData(new ImageData(data.d, c.width, c.height), 0, 0);
+      end(); ok(c);
+    };
+    worker.postMessage({ d: img.data, w: c.width, h: c.height, s, portrait }, [img.data.buffer]);
+  });
+}
+
+/* ---------- foto ---------- */
+const upscalers = {};
+const canAI = (w, h) => hasAI() && Math.max(w, h) <= AI_MAX_INPUT;
+async function photo(it, allowBasic, progress, signal) {
+  const img = await loadImage(it.url), w = img.naturalWidth, h = img.naturalHeight;
+  if (w * h > 40e6) throw new Error("Foto terlalu besar untuk diproses di HP.");
+  const [tw, th] = target(w, h, state.quality);
+  const s = state.mode === "auto" ? autoSettings(img, w, h) : { ...state.manual };
+  let c = draw(img, tw, th), engine = "Dasar (tanpa AI)";
+  const wantAI = canAI(w, h) && s.ai_strength > 0;
+  if (!wantAI && (state.quality === "uhd" || !allowBasic))
+    throw new Error("AI tidak bisa dipakai untuk foto ini. File TIDAK ditingkatkan.");
+  if (wantAI) {
+    const scale = state.quality === "hd" || state.quality === "portrait" ? 2 : 4;
+    try {
+      upscalers[scale] ||= new window.Upscaler({ model: window["ESRGANSlim" + scale + "x"] });
+      const data = await upscalers[scale].upscale(draw(img, w, h), { output: "base64", patchSize: 64, padding: 4, awaitNextFrame: true, signal, progress: (p) => progress(p * 0.75) });
+      const x = c.getContext("2d");
+      x.globalAlpha = s.ai_strength / 100;
+      x.drawImage(await loadImage(data), 0, 0, tw, th);
+      x.globalAlpha = 1;
+      engine = `AI ESRGAN ${scale}×`;
+    } catch (e) {
+      if (signal.aborted) throw new Error("Dibatalkan.");
+      delete upscalers[scale];
+      console.error(e);
+      throw new Error("AI gagal (internet atau memori HP). File TIDAK ditingkatkan.");
+    }
+  }
+  const alpha = it.file.type === "image/jpeg" ? null : draw(img, tw, th);
+  await applyFilters(c, s, state.quality === "portrait", (p) => progress(0.75 + p * 0.25), signal);
+  if (alpha) { const x = c.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.drawImage(alpha, 0, 0); x.globalCompositeOperation = "source-over"; }
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
+  if (!blob) throw new Error("Memori HP tidak cukup. Coba kualitas HD.");
+  return { url: URL.createObjectURL(blob), before: [w, h], after: [tw, th], engine };
+}
+
+/* ---------- video: WebGL per frame, direkam dengan MediaRecorder ---------- */
+const VS = "attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x+1.,1.-p.y)/2.;gl_Position=vec4(p,0,1);}";
+const FS = `precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float sh,dn,br,co,sa;
+void main(){vec3 c=texture2D(t,u).rgb;
+vec3 m=(texture2D(t,u+vec2(px.x,0.)).rgb+texture2D(t,u-vec2(px.x,0.)).rgb+texture2D(t,u+vec2(0.,px.y)).rgb+texture2D(t,u-vec2(0.,px.y)).rgb)/4.;
+float e=max(0.,1.-length(c-m)/0.15);vec3 x=mix(c,m,e*dn);x+=(c-m)*sh*(1.-e*dn);
+x=(x-.5)*co+.5+br;float l=dot(x,vec3(.299,.587,.114));gl_FragColor=vec4(mix(vec3(l),x,sa),1.);}`;
+async function video(it, progress, signal) {
+  const v = media(it.url, true);
+  v.loop = false;
+  await new Promise((ok, fail) => { v.onloadeddata = ok; v.onerror = () => fail(new Error("Browser HP tidak bisa membaca video ini.")); });
+  if (!(v.duration <= MAX_VIDEO_SEC)) throw new Error("Di HP, video maksimal 3 menit.");
+  const w = v.videoWidth, h = v.videoHeight;
+  let [tw, th] = target(w, h, state.quality);
+  const limit = Math.min(1, Math.max(1920, w, h) / Math.max(tw, th));
+  tw = Math.round(tw * limit / 2) * 2; th = Math.round(th * limit / 2) * 2;
+  const s = state.mode === "auto" ? autoSettings(v, w, h) : { ...state.manual };
+  const c = canvas(tw, th), gl = c.getContext("webgl");
+  if (!gl || !window.MediaRecorder || !c.captureStream) throw new Error("HP ini belum mendukung pemrosesan video.");
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+  }
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  const u = (n) => gl.getUniformLocation(prog, n);
+  gl.uniform2f(u("px"), 1 / w, 1 / h);
+  gl.uniform1f(u("sh"), (s.sharpness + s.detail * 0.5 + s.clarity * 0.25) / 100);
+  gl.uniform1f(u("dn"), s.denoise / 100);
+  gl.uniform1f(u("br"), (s.brightness - 50) * 0.0035);
+  gl.uniform1f(u("co"), 1 + (s.contrast - 50) / 160);
+  gl.uniform1f(u("sa"), 1 + (s.saturation - 50) / 80);
+  const frame = () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  frame();
+  const stream = c.captureStream(30);
+  const audio = new AudioContext();
+  v.muted = false;
+  const dest = audio.createMediaStreamDestination();
+  audio.createMediaElementSource(v).connect(dest);   // suara direkam, tidak keluar speaker
+  await audio.resume();
+  dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+  const type = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12e6 }), chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  let lock, raf;
+  try { lock = await navigator.wakeLock?.request("screen"); } catch {}
+  try {
+    await new Promise((ok, fail) => {
+      const stop = (msg) => fail(new Error(msg));
+      signal.addEventListener("abort", () => stop("Dibatalkan."));
+      document.addEventListener("visibilitychange", () => document.hidden && stop("Proses berhenti karena aplikasi ditinggalkan. Biarkan layar tetap terbuka."), { signal });
+      const loop = () => { if (v.ended) return; frame(); progress(v.currentTime / v.duration); raf = requestAnimationFrame(loop); };
+      v.onended = () => { rec.onstop = ok; rec.stop(); };
+      rec.start(1000);
+      v.play().then(loop, () => stop("Video tidak bisa diputar."));
+    });
+  } finally {
+    cancelAnimationFrame(raf); v.pause();
+    if (rec.state !== "inactive") rec.stop();
+    stream.getTracks().forEach((t) => t.stop());
+    audio.close(); lock?.release();
+  }
+  const mime = type.split(";")[0];
+  return { url: URL.createObjectURL(new Blob(chunks, { type: mime })), ext: mime.split("/")[1], before: [w, h], after: [tw, th], engine: "Video dasar (tanpa AI)" };
+}
+
+/* ---------- proses ---------- */
+async function run(allowBasic) {
+  closeSheet();
+  state.busy = true; state.abort = new AbortController(); $("#goBtn").disabled = true;
+  const signal = state.abort.signal;
+  try {
+    for (let i = 0; i < state.items.length; i++) {
+      if (signal.aborted) break;
+      state.current = i; render();
+      const it = state.items[i], label = state.items.length > 1 ? `${i + 1}/${state.items.length} · ` : "";
+      const progress = (p) => { $("#loadText").textContent = `${label}Memproses ${Math.round(p * 100)}%`; $("#bar").style.width = p * 100 + "%"; };
+      $("#loading").hidden = false; progress(0);
+      await new Promise((r) => setTimeout(r, 50));
+      const job = it.video ? await video(it, progress, signal) : await photo(it, allowBasic, progress, signal);
+      if (it.job) URL.revokeObjectURL(it.job.url);
+      it.job = job;
+      render();
+    }
+    if (!signal.aborted) { toast("Selesai. Ketuk simpan untuk mengunduh."); reveal(); }
+  } catch (e) {
+    toast(e.message || "Pemrosesan gagal.");
+  } finally {
+    state.busy = false; $("#goBtn").disabled = false; $("#loading").hidden = true;
+  }
+}
+$("#goBtn").onclick = async () => {
+  if (!item()) return pick();
+  if (state.busy) return;
+  const basic = [];
+  for (const it of state.items) {
+    if (it.video) basic.push("video");
+    else { const i = await loadImage(it.url).catch(() => null); if (i && !canAI(i.naturalWidth, i.naturalHeight)) basic.push("foto"); }
+  }
+  if (!basic.length) return run(false);
+  if (state.quality === "uhd") return openSheet("UHD AI tidak tersedia", `<p>UHD AI hanya untuk foto dengan sisi terpanjang maks. ${AI_MAX_INPUT}px, dan model AI harus termuat (butuh internet). File <b>belum</b> ditingkatkan.</p>`);
+  const why = basic.includes("video") ? "Video di HP diproses tanpa AI (penajaman, denoise, warna), selama durasi videonya." : hasAI() ? `Foto ini terlalu besar untuk AI di HP (maks. ${AI_MAX_INPUT}px).` : "Model AI gagal dimuat. Cek internet lalu muat ulang.";
+  openSheet("Tanpa AI", `<p>${why}</p><button class="btn" id="basic">Lanjut mode dasar</button>`);
+  $("#basic").onclick = () => run(true);
+};
+$("#cancelBtn").onclick = () => { state.abort?.abort(); $("#loadText").textContent = "Membatalkan…"; };
+
+/* ---------- simpan ---------- */
+$("#saveBtn").onclick = () => {
+  const it = item();
+  if (!it?.job) return toast("Belum ada hasil. Upload lalu tekan tingkatkan.");
+  const j = it.job, name = "YinxzHD_" + Date.now();
+  openSheet("Simpan hasil", `<p>Sebelum: ${j.before.join("×")}<br>Sesudah: ${j.after.join("×")}<br>Mesin: ${j.engine}</p>` +
+    (it.video ? `<a class="btn" href="${j.url}" download="${name}.${j.ext}">Download ${j.ext.toUpperCase()}</a>`
+      : ["png", "jpg", "webp"].map((f) => `<button class="btn" data-f="${f}">Download ${f.toUpperCase()}</button>`).join("")));
+  document.querySelectorAll("[data-f]").forEach((b) => (b.onclick = async () => {
+    const f = b.dataset.f, img = await loadImage(j.url), c = canvas(img.naturalWidth, img.naturalHeight), x = c.getContext("2d");
+    if (f === "jpg") { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
+    x.drawImage(img, 0, 0);
+    c.toBlob((blob) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `${name}.${f}`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }, f === "jpg" ? "image/jpeg" : "image/" + f, 0.95);
+  }));
+};
+
+/* ---------- info ---------- */
+const status = () => `<p>Model AI foto: <b>${hasAI() ? "siap" : "gagal dimuat"}</b></p>`;
+$("#freeBtn").onclick = () => openSheet("Paket FREE", "<p>Gratis. Foto dan video diproses di HP kamu, tidak diunggah ke server.</p>" + status());
+$("#gearBtn").onclick = () => { openSheet("Pengaturan", "<p>Peningkatan Kualitas: kejernihan tingkat lanjut, detail lebih tajam.</p>" + status() + `<button class="btn alt" id="adv">Atur slider manual</button>`); $("#adv").onclick = manualSheet; };
+/* ---------- efek sentuh ---------- */
+document.addEventListener("pointerdown", (e) => {
+  const btn = e.target.closest("button, a.btn");
+  if (!btn || btn.disabled) return;
+  const el = btn.closest(".quality") ? btn.querySelector("i") : btn;
+  const r = el.getBoundingClientRect(), size = Math.hypot(r.width, r.height) * 2;
+  const wave = document.createElement("span");
+  wave.className = "ripple";
+  wave.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+  if (el.tagName === "I") el.style.overflow = "hidden";
+  el.append(wave);
+  setTimeout(() => wave.remove(), 650);
+});
+document.addEventListener("click", (e) => { if (e.target.closest("button, a.btn")) navigator.vibrate?.(12); });
+/* garis perbandingan menyapu saat hasil siap */
+let revealFrame;
+function reveal() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cancelAnimationFrame(revealFrame);
+  const start = performance.now(), slider = $("#compare");
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / 1600);
+    const pos = 50 + Math.sin(t * Math.PI * 2) * 38 * (1 - t * 0.3);
+    slider.value = pos; panel.style.setProperty("--pos", (t < 1 ? pos : 50) + "%");
+    if (t < 1) revealFrame = requestAnimationFrame(step); else slider.value = 50;
+  };
+  revealFrame = requestAnimationFrame(step);
+}
+$("#compare").addEventListener("pointerdown", () => cancelAnimationFrame(revealFrame));
+</script>
+</body>
+</html>
